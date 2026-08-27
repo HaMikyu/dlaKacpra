@@ -1,21 +1,20 @@
-Dyżurnik
-=======
+# Dyżurnik
 
-Grafik dyżurów dla oddziału: 30 osób, etaty, prośby, doby, 6 stanowisk na dniu i 5 na nocy. Działa w przeglądarce, opcjonalnie synchronizuje się przez Supabase.
-
-## Uruchomienie
+Grafik dyżurów dla oddziału: 30 osób, etaty, prośby, doby, **6 stanowisk na dniu i 5 na nocy**. Działa w przeglądarce. Opcjonalnie synchronizuje się przez Supabase.
 
 ```bash
+git clone https://github.com/HaMikyu/dlaKacpra.git
+cd dlaKacpra
 npm install
 npm run dev
 ```
 
-Otwórz http://localhost:5173
+Otwórz [http://localhost:5173](http://localhost:5173).
 
 1. **Wczytaj przykładowy oddział** — 30 osób i zestaw próśb.
 2. **Ułóż grafik** — solver obsadza 6/5, szanuje twarde prośby, doby (dzień+noc) i odpoczynek po dobie.
 3. Klik w komórkę zmienia D → N → 24 → wolne. Shift+klik blokuje komórkę przed kolejnym układaniem.
-4. CSV / druk — oddziałowa dostaje tabelkę.
+4. CSV / druk — gotowa tabelka dla oddziałowej.
 
 ## Supabase (wspólny grafik)
 
@@ -34,6 +33,6 @@ Bez Supabase wszystko zostaje w `localStorage`.
 - Po dobie następny dzień wolny. Po nocy nie ma dnia/doby (brak przerwy).
 - Etatowcy dociągają do celu dyżurów (albo „auto” z godzin miesiąca).
 - Luźni wypełniają resztę.
-- Twarde prośby > pokrycie stara się utrzymać. Miękkie są punktowane.
+- Twarde prośby solver stara się utrzymać. Miękkie są punktowane.
 
-Luty 28 dni × 11 = 308 stanowisk, 30 dni = 330, 31 dni = 341.
+Luty 28 dni × 11 = **308** stanowisk, 30 dni = **330**, 31 dni = **341**.
